@@ -1,0 +1,21 @@
+# Credenciales
+.env
+
+# Dependencias
+/vendor/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+/logs/
+
+# Archivos temporales
+*.tmp
+*.bak
+
+# Node (por si acaso)
+node_modules/
