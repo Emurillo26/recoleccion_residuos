@@ -1,199 +1,205 @@
-# 🏛️ Sistema de Gestión de Residuos — Municipalidad de Montes de Oca
+# Sistema de Gestión de Residuos — Municipalidad de Montes de Oca
 
 ![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?style=flat&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-MariaDB_10.4-4479A1?style=flat&logo=mysql&logoColor=white)
-![XAMPP](https://img.shields.io/badge/Entorno-XAMPP-FB7A24?style=flat&logo=apache&logoColor=white)
-![License](https://img.shields.io/badge/Licencia-Uso_Institucional-1B3A6B?style=flat)
+![MariaDB](https://img.shields.io/badge/MariaDB-10.4-003545?style=flat&logo=mariadb&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-4.4-FF6384?style=flat&logo=chartdotjs&logoColor=white)
+![Licencia](https://img.shields.io/badge/Licencia-Uso_institucional-1B3A6B?style=flat)
 
-Sistema web desarrollado como Trabajo Comunal Universitario (TCU) para la **Municipalidad de Montes de Oca**, que moderniza la gestión del servicio de recolección de residuos sólidos, sustituyendo el registro manual en hojas de cálculo por una plataforma centralizada, segura y con análisis estadístico.
+Sistema web que reemplaza el registro en hojas de cálculo del servicio de recolección de residuos sólidos por una plataforma centralizada, con control de acceso por roles, reportes gráficos y auditoría.
 
----
+Lo desarrollé como Trabajo Comunal Universitario (TCU) para la **Municipalidad de Montes de Oca**, Costa Rica.
 
-## 📸 Capturas del sistema
+![Dashboard del sistema](docs/capturas/02-dashboard.png)
 
-> Dashboard principal, historial de recolección, reportes estadísticos y módulo de acopio.
+> Todas las capturas y la base de datos de este repositorio usan **datos inventados**. No se publica información real de la Municipalidad.
 
----
+## Contenido
 
-## ✨ Funcionalidades principales
+- [Funcionalidades](#funcionalidades)
+- [Capturas](#capturas)
+- [Tecnologías](#tecnologías)
+- [Instalación local](#instalación-local)
+- [Roles y permisos](#roles-y-permisos)
+- [Base de datos](#base-de-datos)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Autora](#autora)
 
-- 📋 **Registro de recolección** — fecha, tipo de residuo, ruta, peso, placa, chofer, boleta y factura con validaciones completas
-- 🗂️ **Historial** — filtros por fecha, tipo y ruta, CRUD completo y exportación a Excel profesional
-- 📊 **Reportes estadísticos** — gráficas interactivas exportables por tipo, ruta y período
-- ♻️ **Centro de Acopio CAPRI** — registro de materiales valorizables con kilos, toneladas y montos
-- 🚿 **Alcantarillado** — control de descargas de lodos con galones, M³, costos y estado de pago
-- 👥 **Gestión de usuarios** — roles diferenciados: Administrador, Gestor, Técnico, Mantenimiento y Visitante
-- 🔒 **Auditoría** — registro automático de todas las acciones críticas del sistema
-- 🌙 **Modo oscuro** — interfaz adaptable con persistencia por usuario
-- 📱 **Diseño responsivo** — paleta institucional azul #1B3A6B y celeste #29ABE2
+## Funcionalidades
 
----
+**Recolección de residuos**
+- Registro de fecha, hora, tipo de residuo, ruta, peso, placa, chofer, boleta y factura.
+- Historial con filtros por fecha, tipo y ruta, edición, eliminación y exportación a Excel.
+- Reportes por período, tipo de residuo y ruta, con gráficos que se pueden descargar.
 
-## 🛠️ Tecnologías utilizadas
+**Centro de acopio**
+- Registro de varios materiales valorizables en un solo formulario.
+- Cálculo automático del monto según el precio por kilo, y conversión de kilos a toneladas.
+- Historial con exportación a Excel y reporte mensual por material.
+
+**Alcantarillado**
+- Registro de descargas de lodos, con conversión automática de galones a metros cúbicos y cálculo del costo.
+- Control del estado de pago: pendiente o pagada.
+- Reporte mensual y evolución anual.
+
+**Administración y seguridad**
+- Gestión de choferes, rutas, precios de materiales y usuarios.
+- Control de acceso por roles.
+- Contraseñas cifradas con `password_hash` y consultas preparadas con PDO.
+- Auditoría de inicios de sesión y de cambios en los registros.
+- Credenciales fuera del código, en un archivo `.env`.
+- Modo oscuro.
+
+## Capturas
+
+### Inicio de sesión
+![Inicio de sesión](docs/capturas/01-login.png)
+
+### Recolección
+
+| Nuevo registro | Historial |
+|---|---|
+| ![Nuevo registro](docs/capturas/03-nuevo-registro.png) | ![Historial](docs/capturas/04-historial.png) |
+
+![Reportes de recolección](docs/capturas/05-reportes.png)
+
+### Centro de acopio
+
+| Historial | Reportes |
+|---|---|
+| ![Historial de acopio](docs/capturas/06-acopio-historial.png) | ![Reportes de acopio](docs/capturas/07-acopio-reportes.png) |
+
+### Alcantarillado
+
+| Historial | Reportes |
+|---|---|
+| ![Historial de alcantarillado](docs/capturas/08-alcantarillado-historial.png) | ![Reportes de alcantarillado](docs/capturas/09-alcantarillado-reportes.png) |
+
+### Administración
+
+| Rutas | Usuarios |
+|---|---|
+| ![Administración de rutas](docs/capturas/10-administracion-rutas.png) | ![Gestión de usuarios](docs/capturas/11-usuarios.png) |
+
+| Auditoría | Modo oscuro |
+|---|---|
+| ![Auditoría](docs/capturas/12-auditoria.png) | ![Modo oscuro](docs/capturas/13-modo-oscuro.png) |
+
+## Tecnologías
 
 | Tecnología | Uso |
 |---|---|
-| PHP 8.2 | Backend y lógica de negocio |
+| PHP 8.2 | Backend y lógica del sistema |
 | MySQL / MariaDB 10.4 | Base de datos |
+| HTML, CSS y JavaScript | Interfaz |
+| Chart.js 4.4 | Gráficos |
+| PhpSpreadsheet | Exportación a Excel |
+| Composer | Manejo de dependencias |
 | XAMPP | Entorno de desarrollo local |
-| HTML5 / CSS3 / JavaScript | Frontend responsivo |
-| Chart.js | Gráficas estadísticas exportables |
-| PhpSpreadsheet | Exportación a Excel (.xlsx) |
-| Python 3 + openpyxl | Importación masiva de datos históricos |
-| Git + GitHub | Control de versiones |
 
----
+## Instalación local
 
-## 📁 Estructura del proyecto
+**Requisitos:** [XAMPP](https://www.apachefriends.org/) con PHP 8.2 o superior, [Composer](https://getcomposer.org/) y Git.
 
-```
-recoleccion_residuos/
-├── .env.example          # Plantilla de variables de entorno
-├── .gitignore
-├── index.php             # Dashboard principal
-├── login.php
-├── logout.php
-├── sin_permiso.php
-├── config/
-│   ├── db.php            # Conexión a base de datos (lee .env)
-│   └── session.php       # Manejo de sesiones y roles
-├── includes/
-│   ├── navbar.php        # Sidebar de navegación
-│   └── topbar.php        # Barra superior
-├── pages/
-│   ├── nuevo_registro.php
-│   ├── historial.php
-│   ├── reportes.php
-│   ├── acopio_nuevo.php
-│   ├── acopio_historial.php
-│   ├── acopio_reportes.php
-│   ├── alcantarillado_nuevo.php
-│   ├── alcantarillado_historial.php
-│   ├── alcantarillado_reportes.php
-│   ├── administracion.php
-│   ├── usuarios.php
-│   ├── auditoria.php
-│   ├── perfil.php
-│   └── exportar_excel.php
-├── assets/
-│   ├── css/style.css
-│   └── img/
-└── vendor/               # Dependencias Composer (no incluido)
-```
+**1. Cloná el repositorio dentro de `htdocs`**
 
----
+La carpeta debe llamarse `recoleccion_residuos`, porque las rutas del sistema usan ese nombre.
 
-## ⚙️ Instalación local
-
-### Requisitos previos
-- [XAMPP](https://www.apachefriends.org/) con PHP 8.x y MySQL/MariaDB
-- [Composer](https://getcomposer.org/)
-- Git
-
-### Pasos
-
-**1. Cloná el repositorio**
 ```bash
-git clone https://github.com/tu-usuario/recoleccion_residuos.git
+cd C:\xampp\htdocs
+git clone https://github.com/Emurillo26/recoleccion_residuos.git
 cd recoleccion_residuos
 ```
 
-**2. Instalá las dependencias**
-```bash
-composer install
-```
+**2. Habilitá las extensiones de PHP**
 
-**3. Configurá las variables de entorno**
-```bash
-cp .env.example .env
-```
-Editá el archivo `.env` con tus credenciales de base de datos:
-```
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_NAME=recoleccion_residuos
-DB_USER=root
-DB_PASS=
-```
+En `C:\xampp\php\php.ini`, quitá el `;` al inicio de estas líneas y reiniciá Apache:
 
-**4. Creá la base de datos**
-
-Abrí phpMyAdmin, creá una base de datos llamada `recoleccion_residuos` con cotejamiento `utf8mb4_unicode_ci` e importá el archivo SQL incluido en la carpeta `/database/`.
-
-**5. Habilitá extensiones PHP**
-
-En `C:\xampp\php\php.ini` asegurate de que estas líneas no tengan `;`:
-```
+```ini
 extension=gd
 extension=zip
 ```
 
-Reiniciá Apache desde el panel de XAMPP.
+**3. Instalá las dependencias**
 
-**6. Accedé al sistema**
+```bash
+composer install
 ```
-http://localhost/recoleccion_residuos/
+
+**4. Creá el archivo `.env`**
+
+```bash
+copy .env.example .env
 ```
 
----
+Los valores de ejemplo funcionan con la configuración inicial de XAMPP. Si tu MySQL tiene contraseña, escribila en `DB_PASS`.
 
-## 👤 Roles del sistema
+**5. Importá la base de datos**
 
-| Rol | Acceso |
+En phpMyAdmin, abrí la pestaña **Importar** y seleccioná `database/recoleccion_residuos.sql`. El archivo crea la base, las tablas y los datos de ejemplo.
+
+**6. Abrí el sistema**
+
+Entrá a `http://localhost/recoleccion_residuos/` con cualquiera de estos usuarios de prueba. La contraseña de todos es `Demo2026!`.
+
+| Correo | Rol |
 |---|---|
-| **Administrador** | Acceso total a todos los módulos |
-| **Gestor** | Todo excepto gestión de usuarios y auditoría |
-| **Técnico** | Registro, historial y reportes de recolección y acopio |
-| **Mantenimiento** | Acceso completo al módulo de alcantarillado |
-| **Visitante** | Solo visualización de reportes |
+| `admin@ejemplo.com` | Administrador |
+| `gestor@ejemplo.com` | Gestor |
+| `tecnico@ejemplo.com` | Técnico |
+| `mantenimiento@ejemplo.com` | Mantenimiento |
+| `visitante@ejemplo.com` | Visitante |
 
----
+> Estos usuarios son solo para pruebas locales. No los usés en un servidor real.
 
-## 📊 Módulos del sistema
+## Roles y permisos
 
-### Recolección de Residuos
-Gestión de registros diarios de recolección con tipos de residuo (Ordinario, Valorizable EBI, Comerciales, LV-IBT, No tradicional, etc.), rutas, choferes de empresas EBI y Municipal, y control de boletas y facturas.
+| Módulo | Administrador | Gestor | Técnico | Mantenimiento | Visitante |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Dashboard y reportes | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Registros e historiales | ✅ | ✅ | ✅ | — | — |
+| Administración de catálogos | ✅ | ✅ | ✅ | — | — |
+| Usuarios y auditoría | ✅ | ✅ | — | — | — |
 
-### Centro de Acopio CAPRI
-Control de materiales valorizables: Aluminio, Cartón, Cartoncillo, Metal, Papel Color, Plástico, Tetra pack y Vidrio. Incluye conversión automática de kilos a toneladas y cálculo de montos.
+## Base de datos
 
-### Alcantarillado
-Registro de descargas de lodos con conversión automática de galones a M³, cálculo de costos y control de estado de pago (Pendiente/Pagada).
-
----
-
-## 🗃️ Base de datos
-
-Tablas principales:
-- `usuarios` — cuentas con roles y autenticación segura
-- `rutas` — rutas de recolección con días asignados
-- `tipos_residuo` — categorías de residuos
-- `choferes` — personal EBI y Municipal
-- `registros_recoleccion` — registros diarios de recolección
-- `materiales_acopio` — materiales con precio por kg
-- `registros_acopio` — registros del centro de acopio
-- `registros_alcantarillado` — descargas de lodos
-- `auditoria` — log de acciones del sistema
-
----
-
-## 🎓 Información académica
-
-| | |
+| Tabla | Contenido |
 |---|---|
-| **Institución** | Universidad Fidélitas |
-| **Carrera** | Ingeniería en Sistemas de la Computación |
-| **Modalidad** | Trabajo Comunal Universitario (TCU) |
-| **Estudiante** | Engel García Murillo |
-| **Organización** | Municipalidad de Montes de Oca |
-| **Supervisora** | Marla Sarmiento Brenes |
+| `usuarios` | Cuentas, roles y estado |
+| `auditoria` | Acciones realizadas en el sistema |
+| `rutas` | Rutas y sus días de recolección |
+| `tipos_residuo` | Categorías de residuos |
+| `choferes` | Choferes y empresa a la que pertenecen |
+| `registros_recoleccion` | Registros de recolección |
+| `materiales_acopio` | Materiales y precio por kilo |
+| `registros_acopio` | Ingresos del centro de acopio |
+| `registros_alcantarillado` | Descargas de lodos, costos y estado de pago |
 
----
+## Estructura del proyecto
 
-## 📄 Licencia
+```
+recoleccion_residuos/
+├── assets/               # Estilos e imágenes
+├── config/
+│   ├── db.php            # Conexión a la base de datos (lee .env)
+│   └── session.php       # Sesiones, roles y auditoría
+├── database/
+│   └── recoleccion_residuos.sql   # Estructura y datos de ejemplo
+├── docs/capturas/        # Imágenes de este README
+├── includes/             # Menú lateral y barra superior
+├── pages/                # Módulos del sistema
+├── .env.example          # Plantilla de configuración
+├── composer.json
+├── index.php             # Dashboard
+└── login.php
+```
 
-Este proyecto fue desarrollado con fines académicos e institucionales para la Municipalidad de Montes de Oca. El código fuente se comparte como parte del portafolio académico del desarrollador.
+## Autora
 
----
+**Engel García Murillo** — [@Emurillo26](https://github.com/Emurillo26)
 
-*Desarrollado con ❤️ para la Municipalidad de Montes de Oca — 2025/2026*
+Trabajo Comunal Universitario, Universidad Fidélitas, Costa Rica.
+Organización: Municipalidad de Montes de Oca.
+
+## Licencia
+
+Proyecto desarrollado con fines académicos e institucionales para la Municipalidad de Montes de Oca. El código se comparte como parte de mi portafolio.
